@@ -224,5 +224,6 @@ From settled transactions, we can withdraw funds.
 }
 ```
 
+Now we just have to deploy the contract with correct initial code hash and IPFS address. See `deploy.js` for details.
 
 
