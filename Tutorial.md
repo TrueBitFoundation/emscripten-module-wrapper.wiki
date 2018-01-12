@@ -80,6 +80,8 @@ This file can be compiled using command
 ```
 emcc -o simple.js simple.c
 ```
+You need to have a version of LLVM with WebAssembly support, fastcomp is not currently supported. 
+See this page for details: https://github.com/kripken/emscripten/wiki/New-WebAssembly-Backend, and https://github.com/mrsmkl/llvm6-wasm/blob/master/Dockerfile has a build script that should work (remember to update emscripten configuration).
 It will generate two files, `simple.js` and `simple.wasm`. The command
 ```
 node simple.js
@@ -90,7 +92,13 @@ The command
 ```
 node ~/emscripten-module-wrapper/prepare.js simple.js --file input.data --file output.data
 ```
-will link our runtime to the WASM file. It will output many things, currently we are interested in the initial code hash.
+will link our runtime to the WASM file.
+If the files `input.data` and `output.data` do not exist, just create empty files:
+```
+touch input.data
+touch output.data
+```
+It will output many things, currently we are interested in the initial code hash.
 The command will also upload the WASM file to IPFS and give the IPFS hash.
 Before users trust the smart contract that relies on the Truebit task, they should check that the code hash and IPFS hash are correct.
 
